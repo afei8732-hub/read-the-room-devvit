@@ -28,7 +28,7 @@ export const forms = new Hono();
  * pitches, and lands in the queue for exactly one UTC day (card 5).
  */
 forms.post('/queue-pitch', async (c) => {
-  let values: QueuePitchValues = {};
+  let values: QueuePitchValues;
   try {
     values = await c.req.json<QueuePitchValues>();
   } catch {

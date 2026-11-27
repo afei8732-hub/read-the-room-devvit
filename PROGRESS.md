@@ -12,7 +12,7 @@ bottom. Every milestone is committed and pushed to
 | M2 — Pure game logic + tests | done | 40 Vitest tests across day math and game math |
 | M3 — Server routes, Redis, scheduler, mod menu | done | `/api/*`, `/internal/*`, daily cron + hourly catch-up |
 | M4 — Client UI + harness screenshots | done | Inline + expanded views, reveal animation, 8 PNGs |
-| M5 — Docs, submission pack, content review | in progress | README, SUBMISSION, VIDEO_SCRIPT, HUMAN_STEPS |
+| M5 — Docs, submission pack, content review | done | README, SUBMISSION, VIDEO_SCRIPT, HUMAN_STEPS, lint config |
 
 ## What exists, in one screen
 
@@ -52,8 +52,17 @@ bottom. Every milestone is committed and pushed to
 - Playwright's bundled browser is not installed in this environment; the
   screenshot harness launches `/usr/bin/chromium` explicitly.
 
-## Next
+## Final state
 
-1. Content pass over the dilemma bank (kill awkward fill-in-the-blank prompts).
-2. README / SUBMISSION / VIDEO_SCRIPT / HUMAN_STEPS.
-3. Final clean build + test run, then tag the submission commit.
+- `npm run type-check` clean, `npm run lint` clean (0 errors, 0 warnings),
+  `npm test` 40/40, `npm run build` produces both bundles.
+- `npm run screenshots` regenerates all 8 PNGs from a real Chromium session.
+- `RULES_NOTES.md`, `README.md`, `SUBMISSION.md`, `VIDEO_SCRIPT.md`, and
+  `HUMAN_STEPS.md` are written; `HUMAN_STEPS.md` holds the only owner-only
+  work left (login, upload, install, record, submit).
+
+## Next (owner)
+
+1. `devvit login` → `devvit upload` → install on a test subreddit.
+2. Walk the verification checklist in `HUMAN_STEPS.md`.
+3. Record the 55s video from `VIDEO_SCRIPT.md`, then submit on Devpost.

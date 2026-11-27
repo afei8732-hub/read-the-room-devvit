@@ -128,7 +128,7 @@ api.get('/init', async (c) => {
 });
 
 api.post('/answer', async (c) => {
-  let body: Partial<AnswerRequest> | null = null;
+  let body: Partial<AnswerRequest> | null;
   try {
     body = await c.req.json<Partial<AnswerRequest>>();
   } catch {
@@ -227,7 +227,7 @@ api.post('/answer', async (c) => {
 });
 
 api.post('/suggest', async (c) => {
-  let body: Partial<SuggestRequest> | null = null;
+  let body: Partial<SuggestRequest> | null;
   try {
     body = await c.req.json<Partial<SuggestRequest>>();
   } catch {
@@ -274,7 +274,7 @@ api.post('/suggest', async (c) => {
 });
 
 api.post('/second', async (c) => {
-  let body: Partial<SecondRequest> | null = null;
+  let body: Partial<SecondRequest> | null;
   try {
     body = await c.req.json<Partial<SecondRequest>>();
   } catch {

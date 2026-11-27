@@ -17,7 +17,7 @@ if (container) {
         document.body.dataset.enteredExpanded = 'true';
       }}
       onOpenLink={(url) => {
-        console.log('open link', url);
+        console.info('open link', url);
       }}
     />
   );

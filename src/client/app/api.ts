@@ -37,7 +37,7 @@ async function request<T>(path: string, body?: unknown): Promise<T> {
   try {
     payload = text ? JSON.parse(text) : null;
   } catch {
-    payload = null;
+    // Non-JSON body (proxy error page, empty 204): leave payload null.
   }
 
   if (!response.ok) {

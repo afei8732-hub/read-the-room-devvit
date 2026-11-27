@@ -15,7 +15,7 @@ scheduler.post('/daily-room', async (c) => {
   const dayKey = dayKeyFrom(new Date());
   try {
     const result = await createDailyPost({ subredditName: context.subredditName });
-    console.log(
+    console.info(
       `[scheduler] ${input?.name ?? 'daily-room'} day=${dayKey} created=${result.created} post=${result.postId ?? 'none'}`
     );
     return c.json<TaskResponse>({ status: 'ok' }, 200);
@@ -36,7 +36,7 @@ scheduler.post('/daily-room-catchup', async (c) => {
       return c.json<TaskResponse>({ status: 'ok' }, 200);
     }
     const result = await createDailyPost({ subredditName: context.subredditName });
-    console.log(`[scheduler] catchup day=${dayKey} created=${result.created}`);
+    console.info(`[scheduler] catchup day=${dayKey} created=${result.created}`);
     return c.json<TaskResponse>({ status: 'ok' }, 200);
   } catch (error) {
     console.error('[scheduler] catchup failed', error);

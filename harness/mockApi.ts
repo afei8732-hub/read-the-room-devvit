@@ -1,4 +1,3 @@
-import { CARDS_PER_DAY } from '../src/shared/dilemmas';
 import { formatDayLabel, dayKeyFrom } from '../src/shared/day';
 import {
   ratingFor,

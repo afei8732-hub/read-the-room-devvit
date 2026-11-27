@@ -10,7 +10,7 @@
     "build:client": "vite build --mode client",
     "build:server": "vite build --mode server",
     "type-check": "tsc --build",
-    "lint": "eslint 'src/**/*.{ts,tsx}'",
+    "lint": "eslint 'src/**/*.{ts,tsx}' 'tests/**/*.ts' 'harness/**/*.{ts,tsx}'",
     "test": "vitest run",
     "test:watch": "vitest",
     "dev": "node tools/dev.mjs",
@@ -18,7 +18,7 @@
     "login": "devvit login",
     "harness:build": "vite build --config harness/vite.config.ts",
     "harness:serve": "vite preview --config harness/vite.config.ts --host 127.0.0.1 --port 4173",
-    "screenshots": "node harness/screenshots.mjs"
+    "screenshots": "npm run harness:build && node harness/screenshots.mjs"
   },
   "engines": {
     "node": ">=24.0.0"

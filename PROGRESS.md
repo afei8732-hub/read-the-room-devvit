@@ -57,6 +57,9 @@ bottom. Every milestone is committed and pushed to
 - `npm run type-check` clean, `npm run lint` clean (0 errors, 0 warnings),
   `npm test` 40/40, `npm run build` produces both bundles.
 - `npm run screenshots` regenerates all 8 PNGs from a real Chromium session.
+- `devvit.json` validated against the published config schema
+  (`developers.reddit.com/schema/config-file.v1.json`, draft 2020-12) with Ajv
+  in a scratch directory — not a dependency of this repo.
 - `RULES_NOTES.md`, `README.md`, `SUBMISSION.md`, `VIDEO_SCRIPT.md`, and
   `HUMAN_STEPS.md` are written; `HUMAN_STEPS.md` holds the only owner-only
   work left (login, upload, install, record, submit).

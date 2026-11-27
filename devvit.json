@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "read-the-room",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "height": "tall",
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Post today's room",
+        "description": "Create the daily Read the Room post now (one per UTC day)",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Queue a community pitch",
+        "description": "Schedule a player-suggested dilemma as a future day's card 5",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/queue-pitch"
+      },
+      {
+        "label": "Open the latest room",
+        "description": "Jump to the most recent daily post",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/open-latest"
+      },
+      {
+        "label": "Today's room status",
+        "description": "Check which dilemma is filling card 5 today",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/status"
+      }
+    ]
+  },
+  "forms": {
+    "queuePitch": "/internal/form/queue-pitch"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-room": {
+        "endpoint": "/internal/scheduler/daily-room",
+        "cron": "0 0 * * *"
+      },
+      "daily-room-catchup": {
+        "endpoint": "/internal/scheduler/daily-room-catchup",
+        "cron": "20 * * * *"
+      }
+    }
+  },
+  "scripts": {
+    "build": "npm run build",
+    "dev": "npm run dev"
+  }
+}

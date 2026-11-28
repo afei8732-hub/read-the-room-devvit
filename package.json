@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "read-the-room",
+  "name": "readroom-guess",
   "version": "1.0.0",
   "license": "Apache-2.0",
   "description": "Read the Room \u2014 a daily social-deduction poll game for Reddit, built on Devvit Web.",

@@ -133,7 +133,7 @@ for state.
 - App listing: https://developers.reddit.com/apps/readroom-guess
 - Test subreddit (public): https://www.reddit.com/r/readroomguess
 - Demo post: https://www.reddit.com/r/readroomguess/comments/1y7mohi/read_the_room_saturday_november_28/
-- Video: _(owner adds the uploaded Devpost video URL)_
+- Video: https://youtu.be/e93uRRzhpIY (47s, English narration + subtitles)
 
 ## Judge testing instructions
 
